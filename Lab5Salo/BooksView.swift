@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BooksView: View {
     @StateObject private var vm = BooksViewModel()
+    @EnvironmentObject var settings: UserSettings
     
     var body: some View {
         NavigationView {
@@ -35,24 +36,24 @@ struct BooksView: View {
                     }
                 }
                 .padding()
-                
+
                 if vm.isLoading {
-                    ProgressView()
-                        .padding()
+                    ProgressView().padding()
                 }
                 
                 List(vm.books) { book in
                     NavigationLink(destination: BookDetailView(book: book)) {
                         VStack(alignment: .leading) {
                             Text(book.title ?? "No Title")
-                                .font(.headline)
+                                .font(.system(size: 17 * settings.fontSizeMultiplier, weight: .semibold))
+                            
                             Text(book.author_name?.joined(separator: ", ") ?? "Unknown author")
-                                .font(.subheadline)
+                                .font(.system(size: 15 * settings.fontSizeMultiplier, weight: .regular))
                                 .foregroundColor(.secondary)
                             
                             if let year = book.first_publish_year {
                                 Text("Рік: \(year)")
-                                    .font(.caption)
+                                    .font(.system(size: 12 * settings.fontSizeMultiplier, weight: .regular))
                                     .foregroundColor(.gray)
                             }
                         }
@@ -60,6 +61,13 @@ struct BooksView: View {
                 }
             }
             .navigationTitle("OpenLibrary Search")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink(destination: SettingsView()) {
+                        Image(systemName: "gearshape.fill")
+                    }
+                }
+            }
         }
     }
     

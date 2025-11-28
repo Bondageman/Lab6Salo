@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		232E29862EC71254002D623C /* Lab5Salo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Lab5Salo.app; path = "/Users/ipz-311/Desktop/VZLabs/Lab5Salo/build/Debug-iphoneos/Lab5Salo.app"; sourceTree = "<absolute>"; };
+		2DABFAD12ED9044E00A86344 /* Lab5Salo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lab5Salo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +33,7 @@
 			isa = PBXGroup;
 			children = (
 				232E29882EC71254002D623C /* Lab5Salo */,
+				2DABFAD12ED9044E00A86344 /* Lab5Salo.app */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,7 +59,7 @@
 			packageProductDependencies = (
 			);
 			productName = Lab5Salo;
-			productReference = 232E29862EC71254002D623C /* Lab5Salo.app */;
+			productReference = 2DABFAD12ED9044E00A86344 /* Lab5Salo.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

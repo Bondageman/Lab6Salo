@@ -4,7 +4,7 @@ struct SearchResponse: Decodable {
     let docs: [Book]
 }
 
-struct Book: Decodable, Identifiable {
+struct Book: Codable, Identifiable {
     var id: String { key }
     let key: String
     let title: String?

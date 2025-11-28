@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct Lab5SaloApp: App {
+    @StateObject private var settings = UserSettings()
     var body: some Scene {
         WindowGroup {
             BooksView()
+            // Передаємо налаштування всім дочірнім Views
+                            .environmentObject(settings)
+                            // Застосовуємо тему глобально
+                            .preferredColorScheme(settings.isDarkMode ? .dark : .light)
         }
     }
 }

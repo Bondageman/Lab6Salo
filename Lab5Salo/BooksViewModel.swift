@@ -13,7 +13,7 @@ enum SortOption: String, CaseIterable, Identifiable {
 @MainActor
 final class BooksViewModel: ObservableObject {
     @Published var books: [Book] = []
-    @Published var searchQuery: String = "Франко"
+    @Published var searchQuery: String = ""
     @Published var isLoading = false
     
   
@@ -24,24 +24,47 @@ final class BooksViewModel: ObservableObject {
     }
     
     let service = NetworkService.shared
-    
-    func search() async {
-        guard !searchQuery.isEmpty else { return }
+    let dataManager = DataManager.shared
         
-        let cleanedQuery = searchQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? searchQuery
-        
-        isLoading = true
-        
-        do {
-            let result = try await service.searchBooks(query: cleanedQuery)
-            self.books = result
-            self.sortBooks()
-        } catch {
-            print("Error: \(error.localizedDescription)")
+        init() {
+            self.books = dataManager.loadFavorites()
         }
         
-        isLoading = false
-    }
+        func search() async {
+            guard !searchQuery.isEmpty else { return }
+            
+            let cleanedQuery = searchQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? searchQuery
+            
+            isLoading = true
+            
+            do {
+                let result = try await service.searchBooks(query: cleanedQuery)
+                self.books = result
+                self.sortBooks()
+            } catch {
+                print("Error: \(error.localizedDescription)")
+            }
+            
+            isLoading = false
+        }
+    
+//    func search() async {
+//        guard !searchQuery.isEmpty else { return }
+//        
+//        let cleanedQuery = searchQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? searchQuery
+//        
+//        isLoading = true
+//        
+//        do {
+//            let result = try await service.searchBooks(query: cleanedQuery)
+//            self.books = result
+//            self.sortBooks()
+//        } catch {
+//            print("Error: \(error.localizedDescription)")
+//        }
+//        
+//        isLoading = false
+//    }
     
     private func sortBooks() {
         switch sortOption {
@@ -56,3 +79,4 @@ final class BooksViewModel: ObservableObject {
         }
     }
 }
+
